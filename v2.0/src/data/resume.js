@@ -139,6 +139,56 @@ export const experience = [
 
 export const projects = [
   {
+    id: 'docchat-rag',
+    title: 'DocChat: RAG over Documents',
+    client: null,
+    kind: 'Generative AI',
+    featured: true,
+    summary:
+      'A retrieval-augmented chatbot that answers only from uploaded PDFs, text and Markdown, cites the passages it used, and says "I don\'t know" instead of guessing.',
+    problem:
+      'LLMs answer fluently but can invent facts, and they know nothing about private documents. The goal was a document assistant where every answer can be traced to a source passage, and which refuses when the documents do not cover the question.',
+    architecture: [
+      'Ingestion pipeline: load PDF, TXT and Markdown, split into ~800-character chunks with overlap and heading-aware cuts, embed locally with MiniLM and store in Chroma',
+      'Two hallucination guards: a cosine-distance threshold that skips the LLM entirely for off-topic questions, then a strict answer-from-context prompt',
+      'Conversation memory by rewriting follow-up questions into standalone queries before retrieval',
+      'LLM-as-judge: a larger model checks every claim in an answer against its sources',
+      'Incremental indexing with SHA-256 content fingerprints, plus optional local OCR for scanned PDFs',
+      'FastAPI endpoints for ingest, query, verify, sync and health, and a single-page chat UI showing latency and tokens per step',
+    ],
+    results: [
+      '13/13 on retrieval hit rate, answer accuracy and judge-verified faithfulness on the evaluation set',
+      '5/5 correct refusals on out-of-scope questions, including a same-topic trick question',
+      'Evaluation surfaced a real chunking bug, a heading separated from its paragraph, fixed by cutting chunks before headings',
+    ],
+    learned:
+      'Most of the work in a generative AI product sits around the model, not in it: retrieval quality, guardrails, evaluation and cost visibility decide whether answers can be trusted. A similarity threshold alone cannot separate vague in-scope questions from off-topic ones, so it works best as a coarse filter in front of a stricter model check.',
+    stack: ['Python', 'FastAPI', 'Chroma', 'RAG', 'Embeddings', 'Groq / gpt-oss', 'LLM-as-judge'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/docchat-rag',
+    images: [
+      {
+        file: 'projects/docchat/conversation.png',
+        alt: 'DocChat answering a follow-up question with a citation, metrics, a judge verdict and the source passage',
+        caption: 'A follow-up question rewritten into a standalone search, answered with a citation and verified by the judge model.',
+      },
+      {
+        file: 'projects/docchat/refusal.png',
+        alt: 'DocChat replying that it does not know, with zero tokens used',
+        caption: 'Out-of-scope question: no relevant passages, so the LLM is never called. Zero tokens spent.',
+      },
+      {
+        file: 'projects/docchat/home.png',
+        alt: 'DocChat start screen with example questions and the indexed documents',
+        caption: 'Start screen with the indexed knowledge base, drag-and-drop upload and example questions.',
+      },
+      {
+        file: 'projects/docchat/api-docs.png',
+        alt: 'Auto-generated FastAPI documentation listing the DocChat endpoints',
+        caption: 'Auto-generated API docs: the same pipeline is usable from any client, not only the UI.',
+      },
+    ],
+  },
+  {
     id: 'healthcare-fhir-platform',
     title: 'Healthcare FHIR Data Platform',
     client: 'Payer / provider workflows',

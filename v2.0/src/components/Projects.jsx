@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { projects } from '../data/resume'
-import { blurbs, categoryClass, metrics, projectOrder } from '../data/caseMeta'
+import { blurbs, categoryClass, flows, metrics, projectOrder } from '../data/caseMeta'
+import { MiniFlow } from './Diagram'
 import ProjectModal from './ProjectModal'
 import Reveal from './Reveal'
 
@@ -12,10 +13,28 @@ function spot(e) {
   e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
 }
 
+function CardVisual({ project }) {
+  const cover = project.images?.[0]
+  if (cover) {
+    return (
+      <span className="card-visual shot-visual">
+        <img src={`${import.meta.env.BASE_URL}${cover.file}`} alt="" loading="lazy" />
+      </span>
+    )
+  }
+  const steps = flows[project.id]
+  return steps ? (
+    <span className="card-visual">
+      <MiniFlow steps={steps} />
+    </span>
+  ) : null
+}
+
 function Card({ project, n, onOpen }) {
   const metric = metrics[project.id]
   return (
     <button type="button" className={`card ${categoryClass[project.kind] || 'cat-default'}`} onClick={onOpen} onPointerMove={spot} aria-label={`Open case study: ${project.title}`}>
+      <CardVisual project={project} />
       <span className="card-top">
         <span className="mono card-num">{pad(n)}</span>
         <span className="chip mono">{project.kind}</span>
@@ -55,7 +74,8 @@ function Row({ project, n, onOpen }) {
 }
 
 export default function Projects() {
-  const [openId, setOpenId] = useState(null)
+  // A link like ?project=docchat-rag opens that case study directly (handy for sharing one project).
+  const [openId, setOpenId] = useState(() => new URLSearchParams(window.location.search).get('project'))
 
   const ordered = useMemo(
     () => projectOrder.map((id) => projects.find((p) => p.id === id)).filter(Boolean),

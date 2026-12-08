@@ -1,17 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { flows, metrics } from '../data/caseMeta'
-
-function Flow({ steps }) {
-  return (
-    <ol className="flow" aria-label="Architecture flow">
-      {steps.map((s) => (
-        <li key={s} className="flow-node mono">
-          {s}
-        </li>
-      ))}
-    </ol>
-  )
-}
+import { FlowDiagram } from './Diagram'
+import Gallery from './Gallery'
 
 export default function ProjectModal({ project, onClose }) {
   const dialogRef = useRef(null)
@@ -70,7 +60,17 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="modal-body">
-          {flow && <Flow steps={flow} />}
+          {project.repo && (
+            <p className="repo">
+              <a className="repo-link mono" href={project.repo} target="_blank" rel="noreferrer">
+                View code on GitHub <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          )}
+
+          {flow && <FlowDiagram steps={flow} />}
+
+          {project.images?.length > 0 && <Gallery images={project.images} />}
 
           <section>
             <h3 className="label mono">Problem</h3>
