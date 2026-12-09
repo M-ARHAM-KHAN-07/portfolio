@@ -20,7 +20,7 @@ export const profile = {
   tagline: 'Healthcare data workflows and AWS platforms, built with reliability, privacy and clear lineage in mind.',
   summary:
     'Data Engineer specializing in ETL/ELT pipeline design, cloud data warehousing and BI reporting for enterprise clients.',
-  heroStack: ['Python', 'SQL', 'Apache Airflow', 'dbt', 'AWS', 'BigQuery'],
+  heroStack: ['Python', 'SQL', 'AWS', 'BigQuery', 'HL7 FHIR', 'RAG / LLMs'],
 }
 
 /** Animated counters. Numeric values so the counter can tween to them. */
@@ -56,7 +56,7 @@ export const stats = [
 export const about = {
   lead: 'I build the layer between raw source systems and the dashboard someone actually makes a decision on.',
   paragraphs: [
-    'My day-to-day is ETL/ELT pipeline design, cloud data warehousing and BI reporting for enterprise clients: extracting from web APIs and ad platforms, transforming with dbt and SQL, orchestrating with Airflow, and landing it somewhere trustworthy in BigQuery, PostgreSQL or S3.',
+    'My day-to-day is ETL/ELT pipeline design, cloud data warehousing and BI reporting for enterprise clients: extracting from web APIs, healthcare feeds and ad platforms, validating and transforming with Python and SQL, and landing it somewhere trustworthy in BigQuery, PostgreSQL or S3.',
     'A lot of the work is forensic. Numbers arrive wrong, and someone has to trace a metric back through the dashboard, the query and the join grain until the cause is obvious. I like that part, and I build automated validation so the same fault does not resurface quietly.',
     'More recently I have been working further into AWS serverless architecture and AI services, which is pulling me toward Machine Learning Engineering. It reads as a continuation rather than a pivot: the same pipelines, with models as another consumer of well-modelled data.',
   ],
@@ -88,9 +88,6 @@ export const experience = [
         metric: '~30% less manual reporting',
       },
       {
-        text: 'Designed dbt models and Apache Airflow DAGs for repeatable data orchestration.',
-      },
-      {
         text: 'Engineered end-to-end ETL pipelines from web APIs to AWS EC2, trained an XGBoost price-prediction model and delivered results through a Streamlit application.',
       },
       {
@@ -104,8 +101,6 @@ export const experience = [
       'Python',
       'SQL',
       'BigQuery',
-      'Apache Airflow',
-      'dbt',
       'AWS Lambda',
       'Step Functions',
       'ECS/Fargate',
@@ -248,23 +243,30 @@ export const projects = [
     featured: true,
     priority: 1,
     summary:
-      'Designed a FHIR-oriented ingestion pattern for healthcare workflows, with validated API extraction, incremental S3 loads and curated warehouse models.',
+      'An IEHP-oriented payer/provider data platform combining HL7 FHIR REST APIs, HL7 ADT admit/discharge/transfer events and EBO report data, with validated extraction and incremental loads to S3.',
     problem:
-      'Healthcare resources arrive through paginated APIs with varying schemas and need careful validation, traceable processing and privacy-aware handling before they are ready for analytics.',
+      'Healthcare data arrives from several directions at once: paginated FHIR APIs with varying schemas, ADT event messages and emailed EBO report files. Each needs careful validation, traceable processing and privacy-aware handling before it can be trusted.',
     architecture: [
-      'Designed an HL7 FHIR REST ingestion pattern for Patient, Encounter, Observation, Coverage and Claim-style resources',
-      'Built a FastAPI service pattern for paginated extraction, schema validation, retries and incremental loads to S3',
-      'Orchestrated raw, staging and curated data layers with Airflow and dbt',
-      'Applied least-privilege IAM, encryption in transit and at rest, secrets isolation and audit logging',
-      'Included PHI minimization and de-identification-ready transformations in the design',
+      'HL7 FHIR REST ingestion for Patient, Encounter, Observation, Coverage and Claim resources',
+      'HL7 ADT (admit, discharge, transfer) event data alongside the FHIR resources',
+      'EBO report data from the serverless CSV ingestion pipeline (SES, S3, Lambda, Step Functions)',
+      'A FastAPI service for paginated FHIR extraction with schema validation, retries and incremental loads to S3',
+      'HIPAA-aligned safeguards: least-privilege IAM, encryption in transit and at rest, secrets isolation and audit logging',
     ],
     results: [
-      'A repeatable path from FHIR API resources to warehouse-ready data with validation and incremental processing',
-      'Privacy safeguards designed into access, storage and transformation steps',
+      'A repeatable path from three healthcare sources to validated, incrementally loaded data',
+      'Privacy safeguards designed into access, storage and processing steps',
     ],
     learned:
-      'Healthcare pipelines need privacy and auditability built into their data contracts and operational design, alongside reliable extraction and transformation.',
-    stack: ['HL7 FHIR', 'AWS', 'Python', 'FastAPI', 'S3', 'Apache Airflow', 'dbt', 'IAM'],
+      'Healthcare pipelines need privacy and auditability built into their data contracts and operational design, alongside reliable extraction. Every source speaks a different dialect, so validation at the edge matters more than anything downstream.',
+    stack: ['HL7 FHIR', 'HL7 ADT', 'EBO reports', 'AWS', 'Python', 'FastAPI', 'S3', 'IAM'],
+    images: [
+      {
+        file: 'projects/fhir-platform/architecture.png',
+        alt: 'Architecture of the healthcare data platform: FHIR API, ADT events and EBO reports flowing through validated extraction into encrypted S3',
+        caption: 'Architecture overview. The client code is private, so this diagram stands in for screenshots.',
+      },
+    ],
   },
   {
     id: 'aws-serverless',
@@ -350,24 +352,6 @@ export const projects = [
       'Drift surfaced before it reached client reporting rather than after',
     ],
     stack: ['Python', 'SQL', 'BigQuery', 'Data Validation'],
-  },
-  {
-    id: 'data-orchestration',
-    title: 'dbt and Airflow Orchestration',
-    client: null,
-    kind: 'Data Platform',
-    featured: true,
-    summary:
-      'Designed the transformation layer as modular dbt models and orchestrated the full load with Airflow DAGs, replacing brittle ad-hoc runs.',
-    problem:
-      'Transformations were running ad-hoc, which meant failures were discovered late and reruns depended on someone remembering the correct order.',
-    architecture: [
-      'Layered dbt models: staging, then intermediate, then marts',
-      'Airflow DAGs with explicit task dependencies, retries and alerting',
-      'Warehouse-native transformations so the SQL is testable and versioned',
-    ],
-    results: ['Reduced pipeline failures through automated, dependency-aware orchestration'],
-    stack: ['dbt', 'Apache Airflow', 'SQL', 'Data Warehousing'],
   },
   {
     id: 'executive-reporting',
@@ -508,11 +492,6 @@ export const architectureLayers = [
     stage: 'Transformation',
     caption: 'Making it trustworthy',
     nodes: [
-      { name: 'dbt', note: 'Layered staging, intermediate and mart models.' },
-      {
-        name: 'Apache Airflow',
-        note: 'DAGs with dependencies, retries and alerting driving the load.',
-      },
       {
         name: 'SQL',
         note: 'Complex warehouse SQL, including rebuilding a KPI at the correct grain.',
@@ -598,10 +577,9 @@ export const stackGroups = [
     ],
   },
   {
-    title: 'Pipelines & Orchestration',
+    title: 'Pipelines & Integration',
     items: [
-      { name: 'Apache Airflow', note: 'DAG orchestration with dependencies, retries and alerting.' },
-      { name: 'dbt', note: 'Layered, testable, version-controlled warehouse transformations.' },
+      { name: 'HL7 FHIR & ADT', note: 'FHIR REST resources and HL7 v2 admit, discharge and transfer events.' },
       {
         name: 'ETL / ELT Design',
         note: 'End-to-end pipeline design from source API to reporting layer.',
