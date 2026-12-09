@@ -25,7 +25,7 @@ export const metrics = {
 
 /** Architecture flow shown as a diagram on cards and at the top of each case study. */
 export const flows = {
-  'docchat-rag': ['Documents', 'Chunk + embed', 'Chroma', 'Retrieve + guard', 'Answer + citations', 'LLM judge'],
+  'docchat-rag': ['Documents', 'Chunk + embed', 'Chroma', 'Retrieve + guard', 'Answer + citations', 'LLM judge', 'MCP tools'],
   'healthcare-fhir-platform': ['FHIR REST API', 'FastAPI extract + validate', 'S3 raw', 'Airflow + dbt', 'Curated warehouse'],
   'aws-serverless': ['Inbound email', 'S3 trigger', 'Lambda parse', 'RDS PostgreSQL in private VPC'],
   'kpi-audit': ['Source exports', 'BigQuery', 'De-duplicated CTEs', 'Metabase'],

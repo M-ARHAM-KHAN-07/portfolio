@@ -155,6 +155,8 @@ export const projects = [
       'LLM-as-judge: a larger model checks every claim in an answer against its sources',
       'Incremental indexing with SHA-256 content fingerprints, plus optional local OCR for scanned PDFs',
       'FastAPI endpoints for ingest, query, verify, sync and health, and a single-page chat UI showing latency and tokens per step',
+      'MCP server exposing list, search and ask as read-only tools, so Claude and other AI assistants can query the same knowledge base',
+      'Docker image with a public demo mode: uploads disabled, input capped and LLM calls rate-limited per visitor to protect the API quota',
     ],
     results: [
       '13/13 on retrieval hit rate, answer accuracy and judge-verified faithfulness on the evaluation set',
@@ -163,7 +165,7 @@ export const projects = [
     ],
     learned:
       'Most of the work in a generative AI product sits around the model, not in it: retrieval quality, guardrails, evaluation and cost visibility decide whether answers can be trusted. A similarity threshold alone cannot separate vague in-scope questions from off-topic ones, so it works best as a coarse filter in front of a stricter model check.',
-    stack: ['Python', 'FastAPI', 'Chroma', 'RAG', 'Embeddings', 'Groq / gpt-oss', 'LLM-as-judge'],
+    stack: ['Python', 'FastAPI', 'Chroma', 'RAG', 'Embeddings', 'Groq / gpt-oss', 'LLM-as-judge', 'MCP', 'Docker'],
     repo: 'https://github.com/M-ARHAM-KHAN-07/docchat-rag',
     images: [
       {
