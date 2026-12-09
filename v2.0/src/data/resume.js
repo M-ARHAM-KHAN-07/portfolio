@@ -444,6 +444,106 @@ export const projects = [
     results: ['Compared transfer-learning and Siamese-network approaches for image classification'],
     stack: ['Python', 'TensorFlow', 'MobileNet', 'InceptionV3', 'Computer Vision'],
   },
+  {
+    id: 'clinic-analytics',
+    title: 'Clinic Analytics Pipeline',
+    client: '50+ clinic dental chain',
+    kind: 'Healthcare Data',
+    featured: true,
+    summary:
+      'A unified PostgreSQL warehouse on Azure for a 50+ clinic dental chain, consolidating Google Ads, Facebook Ads, QuickBooks, practice-management data, patient records and clinic targets for cross-clinic dashboards.',
+    problem:
+      'Marketing, finance and patient data lived in six disconnected systems, and the same clinic appeared under a different name in each one. Cross-clinic questions such as ad spend versus new patients could not be answered reliably.',
+    architecture: [
+      'Three Fivetran connectors configured from scratch (Google Ads, Facebook Ads, QuickBooks) alongside four custom Python ETL pipelines',
+      'Watermark-based incremental sync from Fivetran schemas into the warehouse, with per-table conflict keys and upserts',
+      'Daily practice-management API pipeline for new and lost patient counts, idempotent on re-runs',
+      'Azure Blob CSV pipeline with fuzzy column matching across inconsistent clinic files, then archive-after-load',
+      'Selenium pipeline for a patient-records portal with no API: JavaScript-driven date inputs, Excel export, staging then production',
+      'A clinic name mapping table applied in every pipeline so each clinic appears once across all sources',
+    ],
+    results: [
+      '50+ clinics unified into one warehouse from 6 sources',
+      'Cross-source analysis made possible by resolving clinic names consistently at load time',
+    ],
+    learned:
+      'Entity resolution is the quiet foundation of multi-source analytics: until "67th St Dental - NYC" and "67th Street Dental" are the same clinic, every dashboard is fragmented. Portals without APIs need defensive automation, including staging tables so a failed scrape never touches production data.',
+    stack: ['Python', 'PostgreSQL', 'Azure', 'Fivetran', 'Selenium', 'Azure Blob', 'QuickBooks', 'pandas'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/clinic-analytics-pipeline',
+    live: { url: 'https://m-arham-khan-07.github.io/clinic-analytics-pipeline/', label: 'Project page' },
+    images: [
+      {
+        file: 'projects/clinic/showcase.png',
+        alt: 'Clinic Analytics Pipeline project page showing 50+ clinics, 4 ETL pipelines, 3 Fivetran connectors and 1 Azure PostgreSQL warehouse',
+        caption: 'Project page: 50+ clinics, 4 custom ETL pipelines and 3 Fivetran connectors feeding one Azure PostgreSQL warehouse.',
+      },
+    ],
+  },
+  {
+    id: 'cottoniq',
+    title: 'CottonIQ: Cotton Market Data Pipelines',
+    client: 'Commodity market analytics',
+    kind: 'Data Pipeline',
+    featured: true,
+    summary:
+      'Automated ingestion of global cotton market data from a subscription web platform, market-report PDFs, CFTC positioning reports and futures open interest into PostgreSQL on AWS RDS.',
+    problem:
+      'Cotton market signals are spread across very different sources: a JavaScript-rendered data platform, PDF reports whose layout changed over almost two decades, and government report files with dozens of column-name variants. Analysts needed them in one database, refreshed daily.',
+    architecture: [
+      'Selenium jobs for the CCF data platform: authenticated sessions, ECharts data extracted through JavaScript, 70+ yarn price series upserted incrementally, Chrome-to-Firefox fallback on headless Ubuntu',
+      'Adaptive Cotlook PDF parser that detects five report layouts going back to 2006 and extracts prices for 20+ cotton growths',
+      'CFTC Commitments of Traders ingestion normalising 30+ column-name variants before bulk loading',
+      'CT1 to CT6 futures open interest with holiday-aware First Notice Date calculation',
+      'Staging-then-production loading and a shared job log table recording every run',
+    ],
+    results: [
+      'Four source families loaded into one PostgreSQL database on a daily schedule',
+      'PDF reports from 2006 onward parsed without per-file configuration',
+    ],
+    learned:
+      'Scraped and parsed sources fail in new ways every month, so the pipeline has to expect it: layout detection instead of fixed positions, browser fallbacks, staging tables and a log row for every run.',
+    stack: ['Python', 'Selenium', 'pdfplumber', 'PostgreSQL', 'AWS RDS', 'SQLAlchemy', 'pandas'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/CottonIQ',
+    live: { url: 'https://m-arham-khan-07.github.io/CottonIQ/', label: 'Project page' },
+    images: [
+      {
+        file: 'projects/cottoniq/showcase.png',
+        alt: 'CottonIQ project page listing its data sources and system components',
+        caption: 'Project page: the data sources and components of the platform.',
+      },
+    ],
+  },
+  {
+    id: 'odd-one-out',
+    title: 'Odd One Out: Daily Puzzle Game',
+    client: 'Vanilla JS web app',
+    kind: 'Side Project',
+    featured: true,
+    summary:
+      'A daily puzzle game: five items, four share a hidden rule, find the one that does not before the clock runs out. Four puzzle segments, an archive, endless mode, streaks and badges.',
+    problem:
+      'A side project to build a complete, polished product end to end: game design, difficulty tuning, a large puzzle set, offline support and tests, with no framework or build step.',
+    architecture: [
+      'Vanilla JavaScript game engine with seeded daily runs, so everyone gets the same puzzles on the same day',
+      'Puzzle packs across Pictures, Words, Numbers and Wordplay, with five difficulty tiers and timers that scale with difficulty',
+      'Scoring with speed bonuses, typo-tolerant rule guessing, hints, streaks, ranks and 16 badges',
+      'Installable progressive web app with a service worker for offline play',
+      'Automated puzzle validation and end-to-end browser tests',
+    ],
+    results: ['Live and playable on GitHub Pages, on desktop and mobile'],
+    learned:
+      'Shipping a product people actually use is mostly the last 20%: tuning difficulty, handling edge cases like reloading mid-round, and testing the content itself, not just the code.',
+    stack: ['JavaScript', 'HTML', 'CSS', 'PWA', 'Service Worker'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/odd-one-out',
+    live: { url: 'https://m-arham-khan-07.github.io/odd-one-out/', label: 'Play the game' },
+    images: [
+      {
+        file: 'projects/odd-one-out/home.png',
+        alt: 'Odd One Out home screen with Pictures, Words, Numbers and Wordplay segments',
+        caption: 'Home screen: four daily segments, plus Endless, Archive and Stats.',
+      },
+    ],
+  },
 ]
 
 /**

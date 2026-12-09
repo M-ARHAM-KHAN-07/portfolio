@@ -328,6 +328,7 @@ a {
 .cat-healthcare { --cat: #ff4258; --cat-ink: #b01832; --cat-bg: #ffeaed; }
 .cat-cloud { --cat: #157ab5; --cat-ink: #0f6190; --cat-bg: #e3f1f9; }
 .cat-quality { --cat: #1f9d78; --cat-ink: #0b6b50; --cat-bg: #e1f5ee; }
+.cat-play { --cat: #d98a00; --cat-ink: #8a5600; --cat-bg: #fdf1dc; }
 .cat-default { --cat: #ff4258; --cat-ink: #b01832; --cat-bg: #ffeaed; }
 /* Card visual: a screenshot or a mini pipeline diagram, bleeding to the card edges */
 .card-visual {
@@ -743,6 +744,11 @@ a {
   background: var(--ink);
   color: var(--paper);
   transition: background 0.2s, border-color 0.2s;
+}
+.repo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 .repo-link:hover {
   background: var(--accent);

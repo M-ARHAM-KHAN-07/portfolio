@@ -9,9 +9,12 @@ export const projectOrder = [
   'docchat-rag',
   'healthcare-fhir-platform',
   'aws-serverless',
+  'clinic-analytics',
+  'cottoniq',
   'kpi-audit',
   'ad-reconciliation',
   'cell-classification',
+  'odd-one-out',
 ]
 
 /** One headline metric per project, only where a real one exists. */
@@ -21,6 +24,8 @@ export const metrics = {
   'healthcare-fhir-platform': { value: 'Privacy by design', label: 'validation, encryption, least-privilege access and audit logging built in' },
   'aws-serverless': { value: 'Mapped and hardened', label: 'a hidden Lambda estate, documented and secured' },
   'kpi-audit': { value: 'Trust restored', label: 'an executive KPI traced and rebuilt at the right grain' },
+  'clinic-analytics': { value: '50+ clinics, 6 sources', label: 'unified into one Azure PostgreSQL warehouse' },
+  'cottoniq': { value: 'PDFs back to 2006', label: 'five report layouts parsed with no per-file setup' },
   'ad-reconciliation': { value: 'Drift caught early', label: 'before it ever reaches a client report' },
 }
 
@@ -32,6 +37,9 @@ export const flows = {
   'aws-serverless': ['Inbound email', 'S3 trigger', 'Lambda parse', 'RDS PostgreSQL in private VPC'],
   'kpi-audit': ['Source exports', 'BigQuery', 'De-duplicated CTEs', 'Metabase'],
   'ad-reconciliation': ['Ad-platform exports', 'Warehouse tables', 'Row-level diff', 'Audit report'],
+  'clinic-analytics': ['Ads, finance + patient data', 'Fivetran + Python ETL', 'Clinic name mapping', 'PostgreSQL on Azure', 'Dashboards'],
+  'cottoniq': ['Web, PDF + CFTC sources', 'Selenium + PDF parsing', 'Staging', 'PostgreSQL on AWS RDS'],
+  'odd-one-out': ['Puzzle packs', 'Seeded daily runs', 'Game engine', 'Offline PWA'],
   'cell-classification': ['Cell images', 'Augmentation', 'MobileNet, InceptionV3, Siamese', 'Classification'],
 }
 
@@ -43,6 +51,9 @@ export const blurbs = {
   'aws-serverless': 'Recovered the hidden architecture of an undocumented Lambda estate, then rebuilt and hardened it behind a private network.',
   'kpi-audit': 'Hunted an absurd executive metric down to a join fan-out and restored a figure leadership could trust.',
   'ad-reconciliation': 'Continuous reconciliation that catches drift between ad platforms and the warehouse before a client does.',
+  'clinic-analytics': 'One Azure PostgreSQL warehouse for a 50+ clinic dental chain, unifying ads, finance and patient data.',
+  'cottoniq': 'Daily ingestion of cotton market data from a JS web platform, 20 years of PDFs and CFTC reports.',
+  'odd-one-out': 'A daily puzzle game: four items share a rule, find the one that does not.',
   'cell-classification': 'Put transfer learning head to head with a Siamese network on blood-cell imagery.',
 }
 
@@ -53,4 +64,6 @@ export const categoryClass = {
   'Healthcare AI': 'cat-healthcare',
   'Cloud / Serverless': 'cat-cloud',
   'Data Quality': 'cat-quality',
+  'Data Pipeline': 'cat-cloud',
+  'Side Project': 'cat-play',
 }

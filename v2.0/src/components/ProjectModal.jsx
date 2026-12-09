@@ -60,11 +60,18 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
         <div className="modal-body">
-          {project.repo && (
+          {(project.repo || project.live) && (
             <p className="repo">
-              <a className="repo-link mono" href={project.repo} target="_blank" rel="noreferrer">
-                View code on GitHub <span aria-hidden="true">↗</span>
-              </a>
+              {project.repo && (
+                <a className="repo-link mono" href={project.repo} target="_blank" rel="noreferrer">
+                  View code on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {project.live && (
+                <a className="repo-link mono" href={project.live.url} target="_blank" rel="noreferrer">
+                  {project.live.label} <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </p>
           )}
 
