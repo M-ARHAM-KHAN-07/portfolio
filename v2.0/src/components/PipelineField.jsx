@@ -33,16 +33,30 @@ export default function PipelineField() {
   useEffect(() => {
     const svg = svgRef.current
     if (!svg) return
+    // At most one update per frame, and none while the cursor is far away.
+    let frame = 0
+    let last = null
     const onMove = (e) => {
-      const r = svg.getBoundingClientRect()
-      const inside =
-        e.clientX > r.left - 50 && e.clientX < r.right + 50 && e.clientY > r.top - 50 && e.clientY < r.bottom + 50
-      setPt(inside ? { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H } : null)
+      if (frame) return
+      const { clientX, clientY } = e
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const r = svg.getBoundingClientRect()
+        const inside =
+          clientX > r.left - 50 && clientX < r.right + 50 && clientY > r.top - 50 && clientY < r.bottom + 50
+        if (!inside && last === null) return
+        last = inside ? { x: ((clientX - r.left) / r.width) * W, y: ((clientY - r.top) / r.height) * H } : null
+        setPt(last)
+      })
     }
-    const onLeave = () => setPt(null)
+    const onLeave = () => {
+      last = null
+      setPt(null)
+    }
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', onLeave)
     return () => {
+      cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }

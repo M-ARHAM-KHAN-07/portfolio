@@ -19,7 +19,7 @@ export default function Hero() {
         </h1>
         <PipelineField />
         <p className="hero-line rise-in" style={{ '--d': '260ms' }}>
-          Data engineer. I build healthcare data workflows, AWS pipelines and analytics tools.
+          Data & AI engineer. I build healthcare data pipelines, AWS workflows and LLM tools that cite their sources.
         </p>
       </div>
     </section>

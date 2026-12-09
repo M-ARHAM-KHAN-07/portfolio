@@ -164,22 +164,22 @@ export const projects = [
     repo: 'https://github.com/M-ARHAM-KHAN-07/docchat-rag',
     images: [
       {
-        file: 'projects/docchat/conversation.png',
+        file: 'projects/docchat/conversation.webp',
         alt: 'DocChat answering a follow-up question with a citation, metrics, a judge verdict and the source passage',
         caption: 'A follow-up question rewritten into a standalone search, answered with a citation and verified by the judge model.',
       },
       {
-        file: 'projects/docchat/refusal.png',
+        file: 'projects/docchat/refusal.webp',
         alt: 'DocChat replying that it does not know, with zero tokens used',
         caption: 'Out-of-scope question: no relevant passages, so the LLM is never called. Zero tokens spent.',
       },
       {
-        file: 'projects/docchat/home.png',
+        file: 'projects/docchat/home.webp',
         alt: 'DocChat start screen with example questions and the indexed documents',
         caption: 'Start screen with the indexed knowledge base, drag-and-drop upload and example questions.',
       },
       {
-        file: 'projects/docchat/api-docs.png',
+        file: 'projects/docchat/api-docs.webp',
         alt: 'Auto-generated FastAPI documentation listing the DocChat endpoints',
         caption: 'Auto-generated API docs: the same pipeline is usable from any client, not only the UI.',
       },
@@ -214,22 +214,22 @@ export const projects = [
     repo: 'https://github.com/M-ARHAM-KHAN-07/clinical-fhir-assistant',
     images: [
       {
-        file: 'projects/fhir/ask.png',
+        file: 'projects/fhir/ask.webp',
         alt: 'Clinical FHIR Assistant answering a lab-trend question with citations to FHIR Observations',
         caption: 'A lab-trend question answered from FHIR Observations, each value cited. The patient name in the question was removed before the LLM call.',
       },
       {
-        file: 'projects/fhir/deid.png',
+        file: 'projects/fhir/deid.webp',
         alt: 'The de-identified prompt sent to the LLM, with the name and MRN replaced by placeholders',
         caption: 'What the LLM actually saw: [NAME] and [MRN] placeholders, and facts that carry only sex and age.',
       },
       {
-        file: 'projects/fhir/adt.png',
+        file: 'projects/fhir/adt.webp',
         alt: 'A patient shown as admitted to the emergency department after an HL7 ADT A01 message',
         caption: 'An HL7 v2 ADT^A01 message created an in-progress Encounter; the assistant answers from it immediately.',
       },
       {
-        file: 'projects/fhir/audit.png',
+        file: 'projects/fhir/audit.webp',
         alt: 'Audit log listing chart views, questions and ADT messages',
         caption: 'Every chart view, question, resource read and ADT message is logged with user, time and resources.',
       },
@@ -262,7 +262,7 @@ export const projects = [
     stack: ['HL7 FHIR', 'HL7 ADT', 'EBO reports', 'AWS', 'Python', 'FastAPI', 'S3', 'IAM'],
     images: [
       {
-        file: 'projects/fhir-platform/architecture.png',
+        file: 'projects/fhir-platform/architecture.webp',
         alt: 'Architecture of the healthcare data platform: FHIR API, ADT events and EBO reports flowing through validated extraction into encrypted S3',
         caption: 'Architecture overview. The client code is private, so this diagram stands in for screenshots.',
       },
@@ -473,7 +473,7 @@ export const projects = [
     live: { url: 'https://m-arham-khan-07.github.io/clinic-analytics-pipeline/', label: 'Project page' },
     images: [
       {
-        file: 'projects/clinic/showcase.png',
+        file: 'projects/clinic/showcase.webp',
         alt: 'Clinic Analytics Pipeline project page showing 50+ clinics, 4 ETL pipelines, 3 Fivetran connectors and 1 Azure PostgreSQL warehouse',
         caption: 'Project page: 50+ clinics, 4 custom ETL pipelines and 3 Fivetran connectors feeding one Azure PostgreSQL warehouse.',
       },
@@ -507,7 +507,7 @@ export const projects = [
     live: { url: 'https://m-arham-khan-07.github.io/CottonIQ/', label: 'Project page' },
     images: [
       {
-        file: 'projects/cottoniq/showcase.png',
+        file: 'projects/cottoniq/showcase.webp',
         alt: 'CottonIQ project page listing its data sources and system components',
         caption: 'Project page: the data sources and components of the platform.',
       },
@@ -538,7 +538,7 @@ export const projects = [
     live: { url: 'https://m-arham-khan-07.github.io/odd-one-out/', label: 'Play the game' },
     images: [
       {
-        file: 'projects/odd-one-out/home.png',
+        file: 'projects/odd-one-out/home.webp',
         alt: 'Odd One Out home screen with Pictures, Words, Numbers and Wordplay segments',
         caption: 'Home screen: four daily segments, plus Endless, Archive and Stats.',
       },
