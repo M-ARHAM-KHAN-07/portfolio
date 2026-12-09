@@ -191,6 +191,56 @@ export const projects = [
     ],
   },
   {
+    id: 'clinical-fhir-assistant',
+    title: 'Clinical FHIR Assistant',
+    client: null,
+    kind: 'Healthcare AI',
+    featured: true,
+    summary:
+      'Plain-English questions over a patient\'s HL7 FHIR R4 record, answered with citations to the exact FHIR resources, with HL7 v2 ADT feeds updating encounters live and no patient identifiers ever sent to the LLM.',
+    problem:
+      'Clinicians lose time hunting through records for a latest lab value, a current medication list or an admission history, and generic chatbots cannot be trusted with patient data. The goal was an assistant that answers only from the record, shows its sources, keeps identifiers away from external models, and logs every access.',
+    architecture: [
+      'Synthetic FHIR R4 patients (Patient, Condition, Observation, MedicationRequest, AllergyIntolerance, Encounter) with real SNOMED CT, LOINC and RxNorm codes',
+      'HL7 v2 ADT parser: A01 admit, A02 transfer and A03 discharge messages become FHIR Encounters, matched by MRN (PID-3), with locations, times and ICD-10 diagnoses; out-of-order events are rejected',
+      'Each resource becomes an identifier-free fact card embedded in Chroma; retrieval is always filtered to one patient, combining record-type filters with similarity search',
+      'De-identification: names, MRN, phone, address and birth date are scrubbed from questions, and the outgoing prompt is checked and blocked on any leak',
+      'Answers must cite resource IDs, which are verified to exist and belong to the patient; citations open the raw FHIR JSON',
+      'Audit log of chart views, questions, resource reads and ADT messages; FHIR-style read and $everything endpoints',
+    ],
+    results: [
+      '36/36 answer accuracy on medications, conditions, allergies, latest labs and an ADT-built hospital stay',
+      '4/4 correct "I don\'t know" answers, 40/40 valid same-patient citations, and 40/40 prompts free of patient identifiers',
+      'Expected answers are derived from the FHIR data itself; evaluation surfaced and fixed a citation-format bug',
+    ],
+    learned:
+      'In healthcare the guardrails are the product: patient-scoped retrieval, a hard identifier check before any external call, verifiable citations and an audit trail matter more than the model. Bridging HL7 v2 events into FHIR resources is where messaging and modern APIs meet.',
+    stack: ['Python', 'FastAPI', 'HL7 FHIR R4', 'HL7 v2 ADT', 'RAG', 'Chroma', 'SQLite', 'De-identification', 'Groq / gpt-oss'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/clinical-fhir-assistant',
+    images: [
+      {
+        file: 'projects/fhir/ask.png',
+        alt: 'Clinical FHIR Assistant answering a lab-trend question with citations to FHIR Observations',
+        caption: 'A lab-trend question answered from FHIR Observations, each value cited. The patient name in the question was removed before the LLM call.',
+      },
+      {
+        file: 'projects/fhir/deid.png',
+        alt: 'The de-identified prompt sent to the LLM, with the name and MRN replaced by placeholders',
+        caption: 'What the LLM actually saw: [NAME] and [MRN] placeholders, and facts that carry only sex and age.',
+      },
+      {
+        file: 'projects/fhir/adt.png',
+        alt: 'A patient shown as admitted to the emergency department after an HL7 ADT A01 message',
+        caption: 'An HL7 v2 ADT^A01 message created an in-progress Encounter; the assistant answers from it immediately.',
+      },
+      {
+        file: 'projects/fhir/audit.png',
+        alt: 'Audit log listing chart views, questions and ADT messages',
+        caption: 'Every chart view, question, resource read and ADT message is logged with user, time and resources.',
+      },
+    ],
+  },
+  {
     id: 'healthcare-fhir-platform',
     title: 'Healthcare FHIR Data Platform',
     client: 'Payer / provider workflows',
