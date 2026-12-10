@@ -6,6 +6,7 @@
 /** The first three appear above the fold. */
 export const projectOrder = [
   'clinical-fhir-assistant',
+  'lab-report-fhir',
   'docchat-rag',
   'healthcare-fhir-platform',
   'aws-serverless',
@@ -20,6 +21,7 @@ export const projectOrder = [
 /** One headline metric per project, only where a real one exists. */
 export const metrics = {
   'clinical-fhir-assistant': { value: '40 / 40 PHI-free', label: 'prompts checked: no patient identifiers ever reached the LLM' },
+  'lab-report-fhir': { value: '16 / 16 misreads caught', label: 'every model mistake sent to review, 0% false alarms' },
   'docchat-rag': { value: '13 / 13 faithful', label: 'answers verified against their sources by an LLM judge' },
   'healthcare-fhir-platform': { value: 'Privacy by design', label: 'validation, encryption, least-privilege access and audit logging built in' },
   'aws-serverless': { value: 'Mapped and hardened', label: 'a hidden Lambda estate, documented and secured' },
@@ -32,6 +34,7 @@ export const metrics = {
 /** Architecture flow shown as a diagram on cards and at the top of each case study. */
 export const flows = {
   'clinical-fhir-assistant': ['FHIR R4 + HL7 ADT', 'Encounters', 'Fact cards', 'Patient-scoped retrieval', 'PHI check', 'Cited answer + audit'],
+  'lab-report-fhir': ['Photo / scan / fax', 'Vision LLM transcribes', 'LOINC + UCUM checks', 'Human review', 'FHIR R4 Bundle'],
   'docchat-rag': ['Documents', 'Chunk + embed', 'Chroma', 'Retrieve + guard', 'Answer + citations', 'LLM judge', 'MCP tools'],
   'healthcare-fhir-platform': ['FHIR API + ADT + EBO', 'FastAPI extract + validate', 'Retries + incremental loads', 'Encrypted S3', 'Audited access'],
   'aws-serverless': ['Inbound email', 'S3 trigger', 'Lambda parse', 'RDS PostgreSQL in private VPC'],
@@ -46,6 +49,7 @@ export const flows = {
 /** One-line card summaries. */
 export const blurbs = {
   'clinical-fhir-assistant': 'Ask a FHIR patient record questions in plain English: cited answers, live HL7 ADT admissions, and no identifiers sent to the LLM.',
+  'lab-report-fhir': 'A photo or fax of a lab report becomes coded FHIR data, and every misread goes to a person, not the database.',
   'docchat-rag': 'A chatbot that answers only from your documents, cites its sources, and fact-checks itself with a second model.',
   'healthcare-fhir-platform': 'Privacy-first ingestion that brings FHIR APIs, HL7 ADT events and EBO reports together into validated, auditable data.',
   'aws-serverless': 'Recovered the hidden architecture of an undocumented Lambda estate, then rebuilt and hardened it behind a private network.',

@@ -186,6 +186,56 @@ export const projects = [
     ],
   },
   {
+    id: 'lab-report-fhir',
+    title: 'Lab Report to FHIR',
+    client: null,
+    kind: 'Healthcare AI',
+    featured: true,
+    summary:
+      'Turns a photo, scan or fax of a lab report into HL7 FHIR R4 Observations: a vision LLM transcribes, deterministic LOINC and UCUM checks catch misreads, and anything doubtful goes to a person before the result becomes final.',
+    problem:
+      'Lab results still arrive as paper, PDFs and faxes, and someone has to retype them before they are usable data. A vision model can read them, but a silently misread potassium value is worse than no value at all. The goal was extraction you can trust: every result either passes checks or is shown to a reviewer.',
+    architecture: [
+      'Vision LLM (Qwen via Groq) used only to transcribe names, values, units, ranges and flags exactly as printed, in a compact format that halves output tokens',
+      'Catalog of 23 common tests with LOINC codes, UCUM units, name aliases, unit conversions and physiologically plausible ranges',
+      'Deterministic checks decide confidence: unknown or fuzzy-matched tests, unrecognised or wrong units, implausible values, flags that contradict the printed range, missing or impossible dates',
+      'SI reports converted to canonical UCUM units at the printed precision, with the original value kept in a note',
+      'Review step: flagged rows are edited or confirmed and re-checked without another model call',
+      'FHIR R4 transaction Bundle (Patient, DiagnosticReport, Observations) validated against the official models; pending rows stay preliminary',
+    ],
+    results: [
+      '355 results from 40 synthetic reports across 3 lab layouts and clean, scanned and faxed images: 100% found, 95.2% fully correct, 100% LOINC mapping',
+      '16/16 model misreads sent to review, with 0% false alarms on correct rows',
+      'Found a real risk: the model silently "corrected" a misprinted value, which no check could see. Documented as a limitation',
+    ],
+    learned:
+      'Let the model do the narrow job it is good at (reading) and keep judgement in code that can be tested. The most useful metric was not accuracy but how many of the model\'s mistakes the checks caught before they became data.',
+    stack: ['Python', 'FastAPI', 'Vision LLM', 'HL7 FHIR R4', 'LOINC', 'UCUM', 'Pillow', 'pypdfium2', 'Groq / Qwen'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/lab-report-to-fhir',
+    images: [
+      {
+        file: 'projects/lab-report/review.webp',
+        alt: 'A lab report image next to its checked results, with two rows flagged for review',
+        caption: 'Five results passed the checks; a misread unit and a test missing from the catalog wait for a reviewer.',
+      },
+      {
+        file: 'projects/lab-report/si-units.webp',
+        alt: 'An SI-unit lab report converted to mg/dL, with the printed values kept underneath',
+        caption: 'SI units converted to canonical UCUM units at the printed precision, mapped to LOINC.',
+      },
+      {
+        file: 'projects/lab-report/eval.webp',
+        alt: 'Evaluation results: rows found, accuracy by image quality and the review safety net',
+        caption: 'Evaluation on 40 synthetic reports: every model misread was sent to review.',
+      },
+      {
+        file: 'projects/lab-report/fhir.webp',
+        alt: 'FHIR transaction Bundle showing a LOINC-coded Observation',
+        caption: 'The output: a FHIR R4 transaction Bundle, ready to POST to a FHIR server.',
+      },
+    ],
+  },
+  {
     id: 'clinical-fhir-assistant',
     title: 'Clinical FHIR Assistant',
     client: null,
