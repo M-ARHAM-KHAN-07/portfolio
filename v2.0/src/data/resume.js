@@ -266,12 +266,12 @@ export const projects = [
       {
         file: 'projects/f1-pit-wall/race.webp',
         alt: 'Tyre strategy of every driver in the 2025 Hungarian Grand Prix, with the result and a checked AI debrief',
-        caption: 'Every driver\'s tyre strategy, the result, and an AI debrief that passed both checks.',
+        caption: 'Podium, every driver\'s tyre strategy, the classification and an AI debrief that passed both checks.',
       },
       {
         file: 'projects/f1-pit-wall/strategy.webp',
         alt: 'Strategy lab: tyre degradation by compound, simulated strategies and what the top five did',
-        caption: 'Strategy lab: measured degradation, simulated plans, and what the top five actually did.',
+        caption: 'Strategy: drag the sliders and the simulator re-runs; compare with what the top five did.',
       },
       {
         file: 'projects/f1-pit-wall/laps.webp',
