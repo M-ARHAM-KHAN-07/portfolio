@@ -236,6 +236,56 @@ export const projects = [
     ],
   },
   {
+    id: 'f1-pit-wall',
+    title: 'F1 Pit Wall',
+    client: null,
+    kind: 'Data & AI',
+    featured: true,
+    summary:
+      'A Formula 1 data warehouse with an AI race engineer on top: two free APIs loaded incrementally into DuckDB, modelled and quality-checked, then used for tyre-degradation models, a pit-strategy simulator, guarded text-to-SQL and AI race debriefs that are checked against the data.',
+    problem:
+      'Public F1 timing data is rich but messy: cancelled races still listed, message formats that change between seasons, tyre stints split for no reason, laps missing at the source. The goal was a warehouse you can trust, and AI features on top that are measured, not just demoed.',
+    architecture: [
+      'Incremental ingestion from OpenF1 (2024-2026 laps, stints, pit stops, weather, race control) and Jolpica (every result since 2000) into a raw landing zone and DuckDB staging, one transaction per session so a crashed run resumes safely',
+      'Marts for races, laps, stints and pit stops; laps flagged as neutralised (safety car, VSC, red flag) and clean, phantom stints merged by tyre-age continuity',
+      'Data-quality checks after every build, including cross-source reconciliation of race winners',
+      'Fuel-corrected tyre degradation per stint and a one- and two-stop strategy simulator with plausibility bounds',
+      'Text-to-SQL agent with guardrails: parsed single SELECT, table allow-list, blocked functions, row cap, read-only connection with file access off, timeout',
+      'AI debriefs written from computed facts, then checked: every number must be in the facts and every tyre strategy must match the stints',
+    ],
+    results: [
+      'Text-to-SQL: 37/40 questions match hand-written reference SQL (92.5%); 8/8 attack prompts refused or blocked, API key never leaked',
+      'Debriefs for all 24 races of 2025: 356/356 numbers grounded, 36/37 strategy claims correct',
+      'Quality checks caught real source problems: cancelled 2026 races shifting round numbers, changed race-control wording, phantom pit stops, 45% of a race\'s laps missing upstream',
+    ],
+    learned:
+      'Data-quality checks earn their keep on real data: every failure on the first full build was a genuine problem, in the source or in my code. And an LLM that only gets computed facts still needs checking: the number check missed a wrong strategy claim, so a second, domain-specific check was added.',
+    stack: ['Python', 'DuckDB', 'SQL', 'FastAPI', 'sqlglot', 'NumPy', 'LLM (gpt-oss-120b via Groq)', 'OpenF1', 'Jolpica F1', 'GitHub Actions'],
+    repo: 'https://github.com/M-ARHAM-KHAN-07/f1-pit-wall',
+    images: [
+      {
+        file: 'projects/f1-pit-wall/race.webp',
+        alt: 'Tyre strategy of every driver in the 2025 Hungarian Grand Prix, with the result and a checked AI debrief',
+        caption: 'Every driver\'s tyre strategy, the result, and an AI debrief that passed both checks.',
+      },
+      {
+        file: 'projects/f1-pit-wall/strategy.webp',
+        alt: 'Strategy lab: tyre degradation by compound, simulated strategies and what the top five did',
+        caption: 'Strategy lab: measured degradation, simulated plans, and what the top five actually did.',
+      },
+      {
+        file: 'projects/f1-pit-wall/laps.webp',
+        alt: 'Lap-time chart of four drivers on clean laps',
+        caption: 'Clean racing laps only, so the lines show real pace and tyre wear.',
+      },
+      {
+        file: 'projects/f1-pit-wall/evaluation.webp',
+        alt: 'Data-quality checks and evaluation results',
+        caption: 'Seven data-quality checks and the evaluation of every LLM feature.',
+      },
+    ],
+  },
+  {
     id: 'clinical-fhir-assistant',
     title: 'Clinical FHIR Assistant',
     client: null,
